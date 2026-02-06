@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  web:
+    image: node:alpine
+    container_name: web-app
+    working_dir: /usr/app
+    volumes:
+      - .:/usr/app
+    command: npm start
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo
+    container_name: mongo-db
+    ports:
+      - "27017:27017"
